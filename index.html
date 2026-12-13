@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>زون الإنجاز المشترك | بومودورو التاسكات التفاعلي الجماعي (مزامنة حية)</title>
+  <!-- Tailwind CSS للتصميم المتجاوب والعصري -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- خط عربي أنيق (Cairo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #0f172a;
+      --card-bg: rgba(30, 41, 59, 0.78);
+      --accent-1: #6366f1;
+      --accent-2: #ec4899;
+      --accent-3: #10b981;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b, #0f172a 55%, #090d16 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* خلفية نجوم وضبابية ناعمة */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-30px, 40px) scale(1.12); }
+    }
+
+    /* البطاقات الزجاجية */
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
+    }
+
+    /* أنيميشن الأيقونات الصغيرة المتحركة بجانب الصورة */
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.12); }
+    }
+    @keyframes iconPulseGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.5)); }
+      50% { transform: scale(1.18); filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.95)); }
+    }
+    @keyframes iconWiggle {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(8deg); }
+    }
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(6deg); }
+    }
+
+    .anim-bounce { animation: iconBounce 1.8s ease-in-out infinite; }
+    .anim-pulse { animation: iconPulseGlow 1.6s ease-in-out infinite; }
+    .anim-wiggle { animation: iconWiggle 1.4s ease-in-out infinite; }
+    .anim-float { animation: iconFloat 2.2s ease-in-out infinite; }
+
+    /* دائرة إنجاز التاسك (To-Do Circle) */
+    .task-circle {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 50%;
+      border: 2.5px solid #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    .task-circle:hover {
+      border-color: #10b981;
+      transform: scale(1.12);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+    }
+
+    .task-circle.completed {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #10b981;
+      transform: scale(1.08);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.55);
+    }
+
+    .task-row.done .task-label {
+      text-decoration: line-through;
+      color: #94a3b8;
+      opacity: 0.75;
+    }
+
+    /* انتقال سلس بين الزون المفتوحة والزون المغلقة */
+    .zone-transition {
+      animation: fadeSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* أنيميشن نبض الاتصال المباشر */
+    @keyframes livePing {
+      75%, 100% { transform: scale(1.8); opacity: 0; }
+    }
+    .live-dot-ring {
+      animation: livePing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* شريط التمرير المخصص */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.4); border-radius: 99px; }
+
+    /* كانفاس الاحتفال */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- إضاءات خلفية هادئة -->
+  <div class="ambient-orb w-96 h-96 bg-indigo-600 top-[-80px] right-[-80px]"></div>
+  <div class="ambient-orb w-80 h-80 bg-pink-600 bottom-[-60px] left-[-60px]" style="animation-delay: -5s;"></div>
+
+  <!-- كانفاس الاحتفال عند إنهاء الخمس تاسكات -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- إشعار عائم (Toast) بديل لأي تنبيهات تقليدية -->
+  <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
+    <div id="toast-content" class="glass-card px-5 py-3 rounded-2xl border border-indigo-400/30 text-sm font-bold text-white shadow-2xl flex items-center gap-2.5">
+      <span id="toast-icon">✨</span>
+      <span id="toast-msg">رسالة تنبيه</span>
+    </div>
+  </div>
+
+  <!-- الحاوية الرئيسية -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- الهيدر العلوي -->
+    <header class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6 glass-card px-6 py-4 rounded-3xl">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-2xl shadow-lg shadow-indigo-500/30">
+          🎯
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight bg-gradient-to-l from-white via-indigo-200 to-pink-200 bg-clip-text text-transparent">
+            زون الإنجاز المشترك
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-400">مزامنة سحابية حية ومستقرة بين جهازين عبر أي شبكة</p>
+        </div>
+      </div>
+
+      <!-- شارة الحالة الحالية للزون + حالة الاتصال بقاعدة البيانات الحية -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <!-- مؤشر اتصال السحابة والشريك -->
+        <div id="connection-status-pill" class="px-3.5 py-2 rounded-2xl bg-slate-800/90 border border-slate-700 text-xs font-bold text-slate-300 flex items-center gap-2">
+          <span class="relative flex h-2.5 w-2.5">
+            <span id="conn-dot-ping" class="hidden live-dot-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span id="conn-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400"></span>
+          </span>
+          <span id="conn-label">جاري الاتصال بالسحابة الحية...</span>
+        </div>
+
+        <div id="zone-status-badge" class="px-4 py-2 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-bold flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>زون الانتظار والتجهيز</span>
+        </div>
+
+        <button id="leave-room-btn" onclick="leaveRoomToLobby()" class="hidden px-3.5 py-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs text-rose-300 font-semibold transition cursor-pointer">
+          🚪 تغيير الغرفة
+        </button>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         شاشة الربط بين الجهازين (Room Lobby Screen)
+         ========================================================= -->
+    <section id="room-lobby" class="zone-transition max-w-4xl mx-auto space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 border border-indigo-500/25 text-center space-y-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-extrabold">
+          <span>☁️</span>
+          <span>اتصال سحابي مباشر وثابت (Wi-Fi وبيانات الهاتف)</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-white">ابدأ جلسة تركيز مشتركة مع شريكك</h2>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
+          أنشئ غرفة بكود ثابت أو ادخل بكود شريكك؛ البيانات محفوظة ومزامنة لحظياً في السحابة حتى لو تغيرت الشبكة أو أعدت تحميل الصفحة!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- الخيار الأول: إنشاء غرفة جديدة -->
+        <div class="glass-card rounded-3xl p-6 border-t-4 border-t-indigo-500 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-2xl">
+              🏠
+            </div>
+            <h3 class="text-xl font-black text-white">1. إنشاء غرفة جديدة</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              اضغط لإنشاء غرفة سحابية دائمة، هيظهر لك كود ثابت تبعته لشريكك عشان يدخل معاك من أي مكان.
+            </p>
+          </div>
+
+          <div id="create-room-area" class="space-y-3">
+            <button id="btn-create-room" onclick="createRoom()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-indigo-600/30 transition cursor-pointer flex items-center justify-center gap-2">
+              <span>✨</span>
+              <span>إنشاء غرفة جديدة الآن</span>
+            </button>
+          </div>
+
+          <!-- يظهر بعد توليد كود الغرفة -->
+          <div id="created-room-box" class="hidden space-y-3 bg-slate-900/80 p-4 rounded-2xl border border-indigo-400/40">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-slate-400 font-bold">كود الغرفة السحابي:</span>
+              <span id="host-wait-badge" class="text-[11px] font-bold text-emerald-300">✅ الغرفة نشطة وجاهزة</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="text" id="generated-room-code" readonly value="" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-center font-mono text-lg font-black tracking-widest text-indigo-300 select-all focus:outline-none" />
+              <button onclick="copyRoomCode()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shrink-0 transition cursor-pointer">
+                📋 نسخ
+              </button>
+            </div>
+            <button onclick="proceedToWaitingZoneAsHost()" class="w-full py-2.5 px-4 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-xs font-bold text-indigo-200 transition cursor-pointer">
+              الدخول لتجهيز تاسكاتي الآن ←
+            </button>
+          </div>
+        </div>
+
+        <!-- الخيار الثاني: الانضمام لغرفة موجودة -->
+        <div class="glass-card rounded-3xl p-6 border-t-4 border-t-pink-500 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-pink-500/20 border border-pink-400/30 flex items-center justify-center text-2xl">
+              🔑
+            </div>
+            <h3 class="text-xl font-black text-white">2. الانضمام لغرفة شريكك</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              لو شريكك أنشأ غرفة وبعتلك الكود، اكتبه هنا واضغط انضمام عشان تتزامنوا فوراً في السحابة.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs text-slate-400 font-bold mb-1.5">اكتب كود الغرفة (مثال: FOCUS-4821)</label>
+              <input type="text" id="join-code-input" placeholder="FOCUS-0000" onkeydown="if(event.key==='Enter') joinRoom()" class="w-full px-4 py-3 rounded-2xl bg-slate-900/90 border border-slate-700 focus:border-pink-400 focus:outline-none text-center font-mono text-lg font-black tracking-widest text-white uppercase placeholder-slate-600" />
+            </div>
+            <button id="btn-join-room" onclick="joinRoom()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-pink-600/30 transition cursor-pointer flex items-center justify-center gap-2">
+              <span>🚀</span>
+              <span>انضمام للغرفة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- خيار التجربة الفردية السريعة -->
+      <div class="text-center">
+        <button onclick="startSoloOfflineMode()" class="text-xs text-slate-400 hover:text-indigo-300 underline transition cursor-pointer">
+          أو اضغط هنا للتجربة الفردية السريعة بدون شريك
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         المرحلة الأولى: زون الانتظار (Waiting Zone & Setup)
+         ========================================================= -->
+    <main id="waiting-zone" class="hidden zone-transition space-y-6">
+
+      <!-- شريط معلومات الغرفة المصغر في زون الانتظار -->
+      <div id="room-info-banner" class="glass-card rounded-3xl p-4 sm:p-5 border border-indigo-500/25 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">☁️</span>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs sm:text-sm font-extrabold text-white">كود غرفتكم السحابية:</span>
+              <span id="active-room-code-display" class="px-2.5 py-0.5 rounded-lg bg-indigo-500/20 border border-indigo-400/40 font-mono text-xs sm:text-sm font-black text-indigo-300">---</span>
+              <button onclick="copyRoomCode()" class="text-xs text-indigo-300 hover:text-white underline cursor-pointer">نسخ الكود</button>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">
+              اكتب الـ 5 تاسكات بتوعك واضغط "دخول الزون المغلقة"؛ بمجرد ما تخلص التاسك الخامسة هتخرج هنا تلقائياً!
+            </p>
+          </div>
+        </div>
+
+        <button onclick="resetMyRound()" class="px-3.5 py-2 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600/60 text-xs text-slate-200 font-bold transition cursor-pointer shrink-0">
+          🔄 جولة جديدة لي
+        </button>
+      </div>
+
+      <!-- بطاقات الإنجاز (تظهر تلقائياً عند خروجك أو خروج شريكك من الزون المغلقة!) -->
+      <section id="victory-lounge" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 px-2">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🏆</span>
+            <h3 class="text-lg sm:text-xl font-black text-amber-300">نتائج الإنجاز في زون الانتظار</h3>
+            <span id="victory-count-badge" class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold">0</span>
+          </div>
+          <button type="button" onclick="clearAllVictoryResults()" class="px-3.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-xs font-bold text-rose-300 flex items-center gap-1.5 transition cursor-pointer">
+            <span>🗑️</span>
+            <span>مسح جميع النتائج</span>
+          </button>
+        </div>
+        <div id="victory-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- يتم حقن بطاقات المنجزين هنا ديناميكياً -->
+        </div>
+      </section>
+
+      <!-- شبكة (أنت + شريكك المباشر) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- ================= بطاقتك أنت (My Profile & 5 Tasks) ================= -->
+        <div class="glass-card rounded-3xl p-6 border-t-4 border-t-indigo-500 space-y-5 relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-extrabold">👤 أنت (جهازك الحالي)</span>
+            <span id="me-waiting-status" class="text-xs font-bold text-slate-400">⏳ بتكتب تاسكاتك...</span>
+          </div>
+
+          <!-- البروفايل: الصورة + الأيقونة المتحركة + الاسم -->
+          <div class="flex flex-col sm:flex-row items-center gap-4 bg-slate-900/60 p-4 rounded-2xl border border-slate-700/50">
+            <div class="relative shrink-0">
+              <img id="me-avatar-preview" src="https://api.dicebear.com/7.x/adventurer/svg?seed=Nour&backgroundColor=b6e3f4" alt="صورتك" class="w-20 h-20 rounded-2xl object-cover border-2 border-indigo-400 shadow-lg bg-slate-800" />
+              <!-- الأيقونة الصغيرة المتحركة -->
+              <div id="me-badge-preview" class="absolute -bottom-2 -left-2 w-9 h-9 rounded-xl bg-slate-900 border border-indigo-400/60 flex items-center justify-center text-lg shadow-md anim-bounce">
+                📖
+              </div>
+              <!-- زر رفع صورة من الجهاز -->
+              <label for="me-file-input" title="ارفع صورتك من جهازك" class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center text-xs cursor-pointer shadow transition">
+                📷
+              </label>
+              <input type="file" id="me-file-input" accept="image/*" class="hidden" onchange="handleMyAvatarUpload(event)" />
+            </div>
+
+            <div class="flex-1 w-full space-y-2.5">
+              <div>
+                <label class="block text-xs text-slate-400 font-bold mb-1">اسمك (يظهر لشريكك فوراً)</label>
+                <input type="text" id="me-name-input" value="سارة" oninput="updateMyName(this.value)" placeholder="اكتب اسمك هنا..." class="w-full px-3.5 py-2 rounded-xl bg-slate-800/90 border border-slate-600/60 focus:border-indigo-400 focus:outline-none text-sm font-bold text-white" />
+              </div>
+
+              <!-- اختيار أفاتار سريع -->
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] text-slate-400 ml-1">أو اختر صورة:</span>
+                <button type="button" onclick="setMyPresetAvatar('https://api.dicebear.com/7.x/adventurer/svg?seed=Nour&backgroundColor=b6e3f4')" class="w-7 h-7 rounded-lg overflow-hidden border border-slate-600 hover:border-indigo-400 cursor-pointer"><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Nour&backgroundColor=b6e3f4" class="w-full h-full" /></button>
+                <button type="button" onclick="setMyPresetAvatar('https://api.dicebear.com/7.x/adventurer/svg?seed=Karim&backgroundColor=ffd5dc')" class="w-7 h-7 rounded-lg overflow-hidden border border-slate-600 hover:border-indigo-400 cursor-pointer"><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Karim&backgroundColor=ffd5dc" class="w-full h-full" /></button>
+                <button type="button" onclick="setMyPresetAvatar('https://api.dicebear.com/7.x/adventurer/svg?seed=Omar&backgroundColor=c0aede')" class="w-7 h-7 rounded-lg overflow-hidden border border-slate-600 hover:border-indigo-400 cursor-pointer"><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Omar&backgroundColor=c0aede" class="w-full h-full" /></button>
+                <button type="button" onclick="setMyPresetAvatar('https://api.dicebear.com/7.x/adventurer/svg?seed=Salma&backgroundColor=ffdfbf')" class="w-7 h-7 rounded-lg overflow-hidden border border-slate-600 hover:border-indigo-400 cursor-pointer"><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Salma&backgroundColor=ffdfbf" class="w-full h-full" /></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- اختيار الأيقونة الصغيرة المتحركة -->
+          <div>
+            <label class="block text-xs text-slate-300 font-bold mb-2">اختر أيقونتك الصغيرة المتحركة:</label>
+            <div id="me-icons-picker" class="grid grid-cols-7 gap-1.5">
+              <!-- أزرار الأيقونات -->
+            </div>
+          </div>
+
+          <!-- كتابة الخمس تاسكات -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-xs sm:text-sm font-extrabold text-indigo-300">📝 الخمس تاسكات اللي هتنجزها دلوقتي:</label>
+              <button type="button" onclick="fillMySampleTasks()" class="text-[11px] text-slate-400 hover:text-indigo-300 underline cursor-pointer">تعبئة أمثلة</button>
+            </div>
+            <div id="me-tasks-inputs" class="space-y-2">
+              <!-- 5 حقول إدخال -->
+            </div>
+          </div>
+
+          <!-- زر دخول الزون المغلقة -->
+          <button onclick="enterMyFocusZone()" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-l from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white font-black text-sm sm:text-base shadow-lg shadow-indigo-600/30 transition transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer">
+            <span>🔒</span>
+            <span>دخول الزون المغلقة وبدء الإنجاز</span>
+          </button>
+        </div>
+
+        <!-- ================= بطاقة شريكك الحيّة (Live Partner Card) ================= -->
+        <div id="partner-waiting-card" class="glass-card rounded-3xl p-6 border-t-4 border-t-pink-500 flex flex-col justify-between space-y-5 relative overflow-hidden">
+          <!-- يتم تحديث محتواها لحظياً عبر Firebase Firestore -->
+        </div>
+
+      </div>
+    </main>
+
+
+    <!-- =========================================================
+         المرحلة الثانية: الزون المغلقة (Locked Focus Zone)
+         ========================================================= -->
+    <section id="focus-zone" class="hidden zone-transition space-y-6">
+
+      <!-- شريط الزون المغلقة العلوي -->
+      <div class="glass-card rounded-3xl p-5 border border-rose-500/30 bg-gradient-to-l from-slate-900/90 via-indigo-950/60 to-slate-900/90 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-2xl animate-pulse">
+            🔒
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-black text-white">أنت الآن داخل الزون المغلقة</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[11px] font-bold">تركيز تام</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300">كل ما تخلص تاسك، اضغط على الدائرة اللي جنبها ⭕ — أول ما تخلص <span class="text-emerald-400 font-bold">التاسك الخامسة</span> هتخرج تلقائياً!</p>
+          </div>
+        </div>
+
+        <!-- صوت مطر خفيف للتركيز -->
+        <div class="flex items-center gap-2.5">
+          <button id="ambient-sound-btn" onclick="toggleAmbientNoise()" class="px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600/60 text-xs font-bold text-slate-200 flex items-center gap-2 transition cursor-pointer">
+            <span id="ambient-icon">🔇</span>
+            <span id="ambient-label">صوت مطر خفيف</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- بطاقتك (To-Do List) + بطاقة شريكك الحيّة في الزون المغلقة -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- قائمة الـ 5 تاسكات الخاصة بك (7 أعمدة) -->
+        <div id="my-focus-card-container" class="lg:col-span-7">
+          <!-- يتم حقن قائمة مهامك هنا -->
+        </div>
+
+        <!-- بطاقة متابعة شريكك في الوقت الفعلي (5 أعمدة) -->
+        <div id="partner-focus-card-container" class="lg:col-span-5">
+          <!-- يتم حقن حالة شريكك المباشرة هنا -->
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- =========================================================
+       المنطق البرمجي الكامل للتطبيق (Firebase Firestore Live Sync + UI + Audio)
+       ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      deleteField,
+      onSnapshot,
+      collection,
+      query,
+      addDoc,
+      deleteDoc,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================
+    // 1. تهيئة Firebase والمصادقة المجهولة (Auth Before Queries)
+    // =========================================================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'focus-zone-shared-app';
+    let firebaseConfig = null;
+    try {
+      firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+    } catch (e) {
+      console.error("خطأ في قراءة إعدادات Firebase:", e);
+    }
+
+    let app = null;
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isFirebaseReady = false;
+
+    // مستمعو التحديثات الحية (Unsubscribe functions)
+    let unsubRoomListener = null;
+    let unsubVictoriesListener = null;
+    let syncDebounceTimer = null;
+
+    // =========================================================
+    // 2. ثوابت وحالة التطبيق
+    // =========================================================
+    const ANIMATED_ICONS = [
+      { id: 'book', emoji: '📖', label: 'مذاكرة', anim: 'anim-bounce' },
+      { id: 'fire', emoji: '🔥', label: 'حماس', anim: 'anim-pulse' },
+      { id: 'coffee', emoji: '☕', label: 'قهوة', anim: 'anim-float' },
+      { id: 'laptop', emoji: '💻', label: 'شغل', anim: 'anim-wiggle' },
+      { id: 'headset', emoji: '🎧', label: 'تركيز', anim: 'anim-bounce' },
+      { id: 'sparkles', emoji: '✨', label: 'إنجاز', anim: 'anim-pulse' },
+      { id: 'rocket', emoji: '🚀', label: 'انطلاق', anim: 'anim-float' }
+    ];
+
+    let currentRoomCode = '';
+    let isPartnerConnected = false;
+    let isSoloMode = false;
+
+    // بيانات المستخدم الحالي (أنت)
+    let myState = {
+      name: 'سارة',
+      avatar: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Nour&backgroundColor=b6e3f4',
+      icon: ANIMATED_ICONS[0],
+      status: 'waiting', // 'waiting' | 'in_zone' | 'finished'
+      startTime: null,
+      endTime: null,
+      durationSeconds: 0,
+      tasks: [
+        { text: '', done: false },
+        { text: '', done: false },
+        { text: '', done: false },
+        { text: '', done: false },
+        { text: '', done: false }
+      ],
+      lastUpdated: Date.now()
+    };
+
+    // بيانات الشريك المتصل من السحابة
+    let partnerState = null;
+    let partnerUid = null;
+
+    // سجل نتائج الإنجاز المشترك
+    let victoryHistory = [];
+
+    // =========================================================
+    // 3. إدارة التخزين المؤقت للجلسة (Session/Memory Recovery)
+    // =========================================================
+    function saveSessionState() {
+      try {
+        sessionStorage.setItem('focus_zone_active_room', currentRoomCode || '');
+        sessionStorage.setItem('focus_zone_solo_mode', isSoloMode ? '1' : '0');
+        sessionStorage.setItem('focus_zone_my_profile', JSON.stringify({
+          name: myState.name,
+          avatar: myState.avatar,
+          icon: myState.icon
+        }));
+      } catch (e) {}
+    }
+
+    function loadSessionState() {
+      try {
+        const savedProfile = sessionStorage.getItem('focus_zone_my_profile');
+        if (savedProfile) {
+          const parsed = JSON.parse(savedProfile);
+          if (parsed.name) myState.name = parsed.name;
+          if (parsed.avatar) myState.avatar = parsed.avatar;
+          if (parsed.icon) myState.icon = parsed.icon;
+        }
+        const savedRoom = sessionStorage.getItem('focus_zone_active_room');
+        const savedSolo = sessionStorage.getItem('focus_zone_solo_mode') === '1';
+        return { savedRoom, savedSolo };
+      } catch (e) {
+        return { savedRoom: '', savedSolo: false };
+      }
+    }
+
+    // =========================================================
+    // 4. مراجع مسارات Firestore الملتزمة بالقواعد الصارمة
+    //    /artifacts/{appId}/public/data/rooms/{roomCode}
+    //    /artifacts/{appId}/public/data/room_victories_{roomCode}/{victoryId}
+    // =========================================================
+    function getRoomDocRef(roomCode) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomCode);
+    }
+
+    function getVictoriesCollectionRef(roomCode) {
+      return collection(db, 'artifacts', appId, 'public', 'data', `room_victories_${roomCode}`);
+    }
+
+    // مزامنة حالة اللاعب الحالي إلى مستند الغرفة في Firestore
+    async function syncMyStateToCloud(immediate = false) {
+      if (!isFirebaseReady || !currentUser || !currentRoomCode || isSoloMode) return;
+
+      const executeWrite = async () => {
+        if (!currentUser || !currentRoomCode) return;
+        myState.lastUpdated = Date.now();
+        try {
+          const roomRef = getRoomDocRef(currentRoomCode);
+          await setDoc(roomRef, {
+            roomCode: currentRoomCode,
+            updatedAt: Date.now(),
+            participants: {
+              [currentUser.uid]: {
+                uid: currentUser.uid,
+                name: myState.name,
+                avatar: myState.avatar,
+                icon: myState.icon,
+                status: myState.status,
+                startTime: myState.startTime,
+                endTime: myState.endTime,
+                durationSeconds: myState.durationSeconds,
+                tasks: myState.tasks,
+                lastUpdated: myState.lastUpdated
+              }
+            }
+          }, { merge: true });
+        } catch (err) {
+          console.error("خطأ أثناء مزامنة الحالة مع السحابة:", err);
+        }
+      };
+
+      if (immediate) {
+        clearTimeout(syncDebounceTimer);
+        await executeWrite();
+      } else {
+        clearTimeout(syncDebounceTimer);
+        syncDebounceTimer = setTimeout(executeWrite, 220);
+      }
+    }
+
+    // الاستماع الحي للتغييرات في مستند الغرفة وسجل الإنجازات
+    function subscribeToRoomRealtime(roomCode) {
+      if (!isFirebaseReady || !currentUser || !roomCode) return;
+
+      // تنظيف أي مستمعين سابقين
+      if (unsubRoomListener) { unsubRoomListener(); unsubRoomListener = null; }
+      if (unsubVictoriesListener) { unsubVictoriesListener(); unsubVictoriesListener = null; }
+
+      const roomRef = getRoomDocRef(roomCode);
+
+      // 1. مستمع مستند الغرفة (participants)
+      unsubRoomListener = onSnapshot(roomRef, (docSnap) => {
+        if (!docSnap.exists()) return;
+        const data = docSnap.data();
+        const participants = data.participants || {};
+
+        // استعادة حالتك المحفوظة في السحابة إذا عملت Refresh للصفحة
+        if (participants[currentUser.uid] && !myState._hydratedFromCloud) {
+          const cloudMe = participants[currentUser.uid];
+          myState._hydratedFromCloud = true;
+          if (cloudMe.name) myState.name = cloudMe.name;
+          if (cloudMe.avatar) myState.avatar = cloudMe.avatar;
+          if (cloudMe.icon) myState.icon = cloudMe.icon;
+          if (cloudMe.status) myState.status = cloudMe.status;
+          if (cloudMe.startTime) myState.startTime = cloudMe.startTime;
+          if (cloudMe.endTime) myState.endTime = cloudMe.endTime;
+          if (cloudMe.durationSeconds) myState.durationSeconds = cloudMe.durationSeconds;
+          if (Array.isArray(cloudMe.tasks) && cloudMe.tasks.length === 5) {
+            myState.tasks = cloudMe.tasks;
+          }
+          hydrateMyInputs();
+        }
+
+        // البحث عن الشريك (أي مشارك آخر غير uid الخاص بك)
+        const otherUids = Object.keys(participants).filter(uid => uid !== currentUser.uid);
+        if (otherUids.length > 0) {
+          // نختار أحدث شريك نشط
+          otherUids.sort((a, b) => (participants[b].lastUpdated || 0) - (participants[a].lastUpdated || 0));
+          const latestPartnerUid = otherUids[0];
+          const incomingPartner = participants[latestPartnerUid];
+
+          const prevStatus = partnerState ? partnerState.status : null;
+          const wasConnected = isPartnerConnected;
+
+          partnerUid = latestPartnerUid;
+          partnerState = incomingPartner;
+
+          if (!wasConnected) {
+            showToast(`شريكك (${partnerState.name}) متصل معك الآن في الغرفة! 🤝`);
+            playSound('enter');
+          } else if (prevStatus !== 'in_zone' && partnerState.status === 'in_zone') {
+            showToast(`شريكك (${partnerState.name}) دخل الزون المغلقة الآن! 🔒🔥`);
+          } else if (prevStatus === 'in_zone' && partnerState.status === 'finished') {
+            showToast(`شريكك (${partnerState.name}) خلّص الـ 5 تاسكات في ${formatDurationArabic(partnerState.durationSeconds)}! 🏆🎉`);
+            playSound('victory');
+          }
+
+          updateConnectionUI(true, `متصل سحابياً مع ${partnerState.name}`);
+        } else {
+          partnerState = null;
+          partnerUid = null;
+          updateConnectionUI(false, `غرفة ${roomCode} • في انتظار الشريك`);
+        }
+
+        renderAllViews();
+      }, (error) => {
+        console.error("خطأ في الاستماع الحي للغرفة:", error);
+        showToast("حدث انقطاع مؤقت في المزامنة السحابية ⚠️", "📡");
+      });
+
+      // 2. مستمع مجموعة نتائج الإنجاز الحية (victoryHistory)
+      const victoriesCol = getVictoriesCollectionRef(roomCode);
+      unsubVictoriesListener = onSnapshot(query(victoriesCol), (querySnap) => {
+        const items = [];
+        querySnap.forEach((docItem) => {
+          items.push({ id: docItem.id, ...docItem.data() });
+        });
+        // الترتيب في الذاكرة من الأحدث للأقدم (حسب القواعد الصارمة)
+        items.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        victoryHistory = items;
+        renderVictoryLounge();
+      }, (error) => {
+        console.error("خطأ في الاستماع الحي لسجل الإنجازات:", error);
+      });
+    }
+
+    // تحديث شارة الاتصال في الهيدر
+    function updateConnectionUI(connected, statusText) {
+      isPartnerConnected = connected;
+      const dot = document.getElementById('conn-dot');
+      const ping = document.getElementById('conn-dot-ping');
+      const label = document.getElementById('conn-label');
+
+      if (connected) {
+        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400';
+        ping.classList.remove('hidden');
+        label.textContent = statusText || `متصل سحابياً مع ${partnerState ? partnerState.name : 'شريكك'}`;
+        label.className = 'text-emerald-300';
+      } else {
+        dot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400';
+        ping.classList.add('hidden');
+        label.textContent = statusText || (isFirebaseReady ? 'السحابة جاهزة • اختر غرفة' : 'جاري الاتصال بالسحابة الحية...');
+        label.className = 'text-slate-300';
+      }
+    }
+
+    // =========================================================
+    // 5. إنشاء غرفة جديدة (Create Cloud Room)
+    // =========================================================
+    window.createRoom = async function() {
+      if (!isFirebaseReady || !currentUser) {
+        showToast('انتظر ثانية حتى يكتمل الاتصال بالسحابة الحية... ⏳', '☁️');
+        return;
+      }
+
+      const btn = document.getElementById('btn-create-room');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin">⏳</span> <span>جاري إنشاء الغرفة السحابية...</span>`;
+
+      try {
+        let code = '';
+        let exists = true;
+        let attempts = 0;
+
+        // توليد كود فريد والتحقق من عدم وجوده مسبقاً
+        while (exists && attempts < 6) {
+          const randomNum = Math.floor(1000 + Math.random() * 9000);
+          code = `FOCUS-${randomNum}`;
+          const snap = await getDoc(getRoomDocRef(code));
+          exists = snap.exists();
+          attempts++;
+        }
+
+        currentRoomCode = code;
+        isSoloMode = false;
+        myState._hydratedFromCloud = true;
+        saveSessionState();
+
+        // إنشاء مستند الغرفة وتسجيل بياناتك فيه فوراً
+        await syncMyStateToCloud(true);
+        subscribeToRoomRealtime(code);
+
+        document.getElementById('create-room-area').classList.add('hidden');
+        document.getElementById('created-room-box').classList.remove('hidden');
+        document.getElementById('generated-room-code').value = code;
+        document.getElementById('active-room-code-display').textContent = code;
+        updateConnectionUI(false, `غرفة ${code} • في انتظار الشريك`);
+        showToast(`تم إنشاء الغرفة السحابية ${code}! ابعت الكود لشريكك 📋`);
+      } catch (err) {
+        console.error("فشل إنشاء الغرفة:", err);
+        btn.disabled = false;
+        btn.innerHTML = `<span>✨</span> <span>إنشاء غرفة جديدة الآن</span>`;
+        showToast('تعذر إنشاء الغرفة، تأكد من اتصال الإنترنت ⚠️', '❌');
+      }
+    };
+
+    window.proceedToWaitingZoneAsHost = function() {
+      enterWaitingRoomScreen();
+    };
+
+    // =========================================================
+    // 6. الانضمام لغرفة موجودة (Join Cloud Room)
+    // =========================================================
+    window.joinRoom = async function() {
+      if (!isFirebaseReady || !currentUser) {
+        showToast('انتظر ثانية حتى يكتمل الاتصال بالسحابة الحية... ⏳', '☁️');
+        return;
+      }
+
+      let rawCode = document.getElementById('join-code-input').value.trim().toUpperCase();
+      if (!rawCode) {
+        showToast('من فضلك اكتب كود الغرفة اللي بعتهولك شريكك! 🔑', '⚠️');
+        return;
+      }
+      if (!rawCode.startsWith('FOCUS-')) {
+        rawCode = 'FOCUS-' + rawCode;
+      }
+
+      const btn = document.getElementById('btn-join-room');
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin">⏳</span> <span>جاري الدخول للغرفة ${rawCode}...</span>`;
+
+      try {
+        const roomRef = getRoomDocRef(rawCode);
+        const snap = await getDoc(roomRef);
+
+        if (!snap.exists()) {
+          btn.disabled = false;
+          btn.innerHTML = `<span>🚀</span> <span>انضمام للغرفة</span>`;
+          showToast(`الغرفة ${rawCode} غير موجودة! تأكد من الكود أو أنشئ غرفة جديدة ⚠️`, '❌');
+          return;
+        }
+
+        currentRoomCode = rawCode;
+        isSoloMode = false;
+        myState._hydratedFromCloud = false;
+        saveSessionState();
+
+        document.getElementById('active-room-code-display').textContent = rawCode;
+
+        // إذا لم يكن المستخدم مسجلاً مسبقاً في الغرفة نكتب بياناته الحالية
+        const existingParticipants = snap.data().participants || {};
+        if (!existingParticipants[currentUser.uid]) {
+          myState._hydratedFromCloud = true;
+          await syncMyStateToCloud(true);
+        }
+
+        subscribeToRoomRealtime(rawCode);
+
+        btn.disabled = false;
+        btn.innerHTML = `<span>🚀</span> <span>انضمام للغرفة</span>`;
+        playSound('enter');
+        enterWaitingRoomScreen();
+        showToast(`تم الدخول لغرفة ${rawCode} بنجاح! 🤝`);
+      } catch (err) {
+        console.error("فشل الانضمام للغرفة:", err);
+        btn.disabled = false;
+        btn.innerHTML = `<span>🚀</span> <span>انضمام للغرفة</span>`;
+        showToast('حدث خطأ أثناء الاتصال بالغرفة ⚠️', '❌');
+      }
+    };
+
+    // الدخول لشاشة زون الانتظار
+    function enterWaitingRoomScreen() {
+      document.getElementById('room-lobby').classList.add('hidden');
+      document.getElementById('leave-room-btn').classList.remove('hidden');
+      renderAllViews();
+    }
+
+    // وضع التجربة الفردية السريعة
+    window.startSoloOfflineMode = function() {
+      isSoloMode = true;
+      currentRoomCode = 'SOLO-MODE';
+      saveSessionState();
+      document.getElementById('active-room-code-display').textContent = 'وضع فردي سريع';
+      updateConnectionUI(false, 'وضع فردي (بدون شريك)');
+      enterWaitingRoomScreen();
+    };
+
+    // العودة لشاشة اختيار/إنشاء الغرفة
+    window.leaveRoomToLobby = async function() {
+      if (unsubRoomListener) { unsubRoomListener(); unsubRoomListener = null; }
+      if (unsubVictoriesListener) { unsubVictoriesListener(); unsubVictoriesListener = null; }
+
+      // إزالة المشارك الحالي من الغرفة السحابية عند المغادرة الصريحة
+      if (isFirebaseReady && currentUser && currentRoomCode && !isSoloMode) {
+        try {
+          await updateDoc(getRoomDocRef(currentRoomCode), {
+            [`participants.${currentUser.uid}`]: deleteField()
+          });
+        } catch (e) {}
+      }
+
+      currentRoomCode = '';
+      isSoloMode = false;
+      partnerState = null;
+      partnerUid = null;
+      isPartnerConnected = false;
+      victoryHistory = [];
+      myState.status = 'waiting';
+      myState._hydratedFromCloud = false;
+      saveSessionState();
+
+      document.getElementById('waiting-zone').classList.add('hidden');
+      document.getElementById('focus-zone').classList.add('hidden');
+      document.getElementById('leave-room-btn').classList.add('hidden');
+      document.getElementById('room-lobby').classList.remove('hidden');
+
+      document.getElementById('create-room-area').classList.remove('hidden');
+      document.getElementById('created-room-box').classList.add('hidden');
+      const btn = document.getElementById('btn-create-room');
+      btn.disabled = false;
+      btn.innerHTML = `<span>✨</span> <span>إنشاء غرفة جديدة الآن</span>`;
+
+      updateConnectionUI(false, isFirebaseReady ? 'السحابة متصلة • اختر أو أنشئ غرفة' : 'جاري الاتصال بالسحابة...');
+    };
+
+    window.copyRoomCode = function() {
+      if (!currentRoomCode || currentRoomCode === 'SOLO-MODE') return;
+      const tempInput = document.createElement('input');
+      tempInput.value = currentRoomCode;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`تم نسخ الكود (${currentRoomCode})! ابعته لشريكك 📋`);
+    };
+
+    // =========================================================
+    // 7. تهيئة وإدارة بروفايلك وتاسكاتك (أنت)
+    // =========================================================
+    function initMySetupUI() {
+      const picker = document.getElementById('me-icons-picker');
+      picker.innerHTML = ANIMATED_ICONS.map(ic => `
+        <button type="button"
+          onclick="selectMyAnimatedIcon('${ic.id}')"
+          id="me-icon-btn-${ic.id}"
+          class="flex flex-col items-center justify-center p-2 rounded-xl bg-slate-800/80 border border-slate-700 hover:border-indigo-400 transition cursor-pointer">
+          <span class="text-lg sm:text-xl ${ic.anim}">${ic.emoji}</span>
+          <span class="text-[10px] text-slate-300 mt-1 font-semibold">${ic.label}</span>
+        </button>
+      `).join('');
+
+      const tasksContainer = document.getElementById('me-tasks-inputs');
+      tasksContainer.innerHTML = [0, 1, 2, 3, 4].map(idx => `
+        <div class="flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-slate-800 border border-slate-600 text-xs font-extrabold text-slate-300 flex items-center justify-center shrink-0">
+            ${idx + 1}
+          </span>
+          <input type="text"
+            id="me-task-input-${idx}"
+            oninput="updateMyTaskText(${idx}, this.value)"
+            placeholder="اكتب التاسك رقم ${idx + 1}..."
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-900/75 border border-slate-700/80 focus:border-indigo-400 focus:outline-none text-xs sm:text-sm text-white placeholder-slate-500 transition" />
+        </div>
+      `).join('');
+
+      hydrateMyInputs();
+    }
+
+    function hydrateMyInputs() {
+      const nameEl = document.getElementById('me-name-input');
+      if (nameEl && document.activeElement !== nameEl) {
+        nameEl.value = myState.name;
+      }
+      document.getElementById('me-avatar-preview').src = myState.avatar;
+
+      const badgeEl = document.getElementById('me-badge-preview');
+      badgeEl.textContent = myState.icon.emoji;
+      badgeEl.className = `absolute -bottom-2 -left-2 w-9 h-9 rounded-xl bg-slate-900 border border-indigo-400/60 flex items-center justify-center text-lg shadow-md ${myState.icon.anim}`;
+
+      ANIMATED_ICONS.forEach(ic => {
+        const btn = document.getElementById(`me-icon-btn-${ic.id}`);
+        if (btn) {
+          if (ic.id === myState.icon.id) {
+            btn.classList.add('ring-2', 'ring-indigo-400', 'bg-slate-700/90');
+          } else {
+            btn.classList.remove('ring-2', 'ring-indigo-400', 'bg-slate-700/90');
+          }
+        }
+      });
+
+      myState.tasks.forEach((t, idx) => {
+        const inp = document.getElementById(`me-task-input-${idx}`);
+        if (inp && document.activeElement !== inp) {
+          inp.value = t.text;
+        }
+      });
+    }
+
+    window.updateMyName = function(val) {
+      myState.name = val.trim() || 'أنا';
+      saveSessionState();
+      syncMyStateToCloud(false);
+    };
+
+    window.setMyPresetAvatar = function(url) {
+      myState.avatar = url;
+      document.getElementById('me-avatar-preview').src = url;
+      saveSessionState();
+      syncMyStateToCloud(true);
+    };
+
+    // ضغط الصورة المرفوعة تلقائياً عبر Canvas لحفظها بسلاسة في مستند Firestore
+    window.handleMyAvatarUpload = function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const size = 140;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, size, size);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          myState.avatar = compressedDataUrl;
+          document.getElementById('me-avatar-preview').src = compressedDataUrl;
+          saveSessionState();
+          syncMyStateToCloud(true);
+          showToast('تم رفع صورتك ومزامنتها سحابياً! 📸');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.selectMyAnimatedIcon = function(iconId) {
+      const found = ANIMATED_ICONS.find(i => i.id === iconId);
+      if (found) {
+        myState.icon = found;
+        hydrateMyInputs();
+        saveSessionState();
+        syncMyStateToCloud(true);
+      }
+    };
+
+    window.updateMyTaskText = function(idx, text) {
+      myState.tasks[idx].text = text;
+      syncMyStateToCloud(false);
+    };
+
+    window.fillMySampleTasks = function() {
+      const samples = [
+        'مراجعة الفصل الأول وتلخيص أهم النقاط',
+        'حل 10 مسائل تطبيقية بدون أي تشتيت',
+        'كتابة مسودة الجزء الأساسي من المشروع',
+        'مراجعة المصطلحات والملاحظات المهمة',
+        'تنظيم خطة الغد وترتيب المكتب'
+      ];
+      samples.forEach((txt, idx) => {
+        myState.tasks[idx].text = txt;
+        myState.tasks[idx].done = false;
+      });
+      hydrateMyInputs();
+      syncMyStateToCloud(true);
+      showToast('تمت تعبئة 5 تاسكات مقترحة! ✨');
+    };
+
+    // دخولك أنت للزون المغلقة
+    window.enterMyFocusZone = async function() {
+      const emptyCount = myState.tasks.filter(t => !t.text || t.text.trim() === '').length;
+      if (emptyCount > 0) {
+        showToast('من فضلك اكتب الـ 5 تاسكات كاملة قبل دخول الزون المغلقة! 📝', '⚠️');
+        return;
+      }
+
+      myState.status = 'in_zone';
+      myState.startTime = Date.now();
+      myState.endTime = null;
+      myState.durationSeconds = 0;
+      myState.tasks.forEach(t => t.done = false);
+
+      playSound('enter');
+      renderAllViews();
+      await syncMyStateToCloud(true);
+      showToast('تم قفل الزون عليك! بالتوفيق في إنجاز الـ 5 تاسكات 🔒🔥');
+    };
+
+    // الضغط على الدائرة بجانب التاسك لإنجازها
+    window.toggleMyTaskCircle = async function(taskIdx) {
+      if (myState.status !== 'in_zone') return;
+
+      const task = myState.tasks[taskIdx];
+      task.done = !task.done;
+
+      const completedCount = myState.tasks.filter(t => t.done).length;
+
+      if (task.done) {
+        playSound(completedCount === 5 ? 'victory' : 'check');
+      }
+
+      // عند إنجاز التاسك الخامسة -> خروج تلقائي لزون الانتظار وحساب المدة!
+      if (completedCount === 5) {
+        myState.status = 'finished';
+        myState.endTime = Date.now();
+        myState.durationSeconds = Math.max(1, Math.floor((myState.endTime - myState.startTime) / 1000));
+
+        const victoryRecord = {
+          ownerUid: currentUser ? currentUser.uid : 'solo',
+          ownerName: myState.name,
+          avatar: myState.avatar,
+          icon: { ...myState.icon },
+          durationSeconds: myState.durationSeconds,
+          tasks: myState.tasks.map(t => ({ text: t.text, done: true })),
+          timestamp: Date.now()
+        };
+
+        triggerConfetti();
+        renderAllViews();
+        showToast(`عاش يا ${myState.name}! أنجزت الـ 5 تاسكات في ${formatDurationArabic(myState.durationSeconds)} 🎉🏆`);
+
+        if (isSoloMode) {
+          victoryHistory.unshift({ id: 'vic-' + Date.now(), ...victoryRecord });
+          renderVictoryLounge();
+        } else if (isFirebaseReady && currentUser && currentRoomCode) {
+          await syncMyStateToCloud(true);
+          try {
+            await addDoc(getVictoriesCollectionRef(currentRoomCode), victoryRecord);
+          } catch (err) {
+            console.error("فشل حفظ نتيجة الإنجاز في السحابة:", err);
+          }
+        }
+        return;
+      }
+
+      renderAllViews();
+      await syncMyStateToCloud(true);
+    };
+
+    // حذف بطاقة نتيجة إنجاز واحدة من زون الانتظار ومزامنة الحذف لحظياً
+    window.deleteVictoryResult = async function(recordId) {
+      if (isSoloMode) {
+        victoryHistory = victoryHistory.filter(item => item.id !== recordId);
+        if (victoryHistory.length === 0 && myState.status === 'finished') {
+          myState.status = 'waiting';
+        }
+        renderVictoryLounge();
+        showToast('تم حذف نتيجة الإنجاز بنجاح 🗑️', '✅');
+        return;
+      }
+
+      if (!isFirebaseReady || !currentUser || !currentRoomCode) return;
+
+      try {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', `room_victories_${currentRoomCode}`, recordId));
+        if (victoryHistory.length <= 1 && myState.status === 'finished') {
+          myState.status = 'waiting';
+          await syncMyStateToCloud(true);
+        }
+        showToast('تم حذف نتيجة الإنجاز ومزامنتها لدى شريكك 🗑️', '✅');
+      } catch (err) {
+        console.error("خطأ أثناء حذف النتيجة:", err);
+        showToast('تعذر حذف النتيجة حالياً ⚠️', '❌');
+      }
+    };
+
+    // مسح جميع نتائج الإنجاز من زون الانتظار دفعة واحدة
+    window.clearAllVictoryResults = async function() {
+      if (victoryHistory.length === 0) return;
+
+      if (isSoloMode) {
+        victoryHistory = [];
+        if (myState.status === 'finished') {
+          myState.status = 'waiting';
+        }
+        renderVictoryLounge();
+        showToast('تم مسح جميع نتائج الإنجاز من زون الانتظار 🧹', '✨');
+        return;
+      }
+
+      if (!isFirebaseReady || !currentUser || !currentRoomCode) return;
+
+      try {
+        const snap = await getDocs(query(getVictoriesCollectionRef(currentRoomCode)));
+        const deletePromises = [];
+        snap.forEach((docItem) => {
+          deletePromises.push(deleteDoc(docItem.ref));
+        });
+        await Promise.all(deletePromises);
+
+        if (myState.status === 'finished') {
+          myState.status = 'waiting';
+          await syncMyStateToCloud(true);
+        }
+        showToast('تم مسح جميع نتائج الإنجاز لدى الطرفين 🧹', '✨');
+      } catch (err) {
+        console.error("خطأ أثناء مسح جميع النتائج:", err);
+        showToast('تعذر مسح النتائج حالياً ⚠️', '❌');
+      }
+    };
+
+    window.resetMyRound = async function() {
+      myState.status = 'waiting';
+      myState.startTime = null;
+      myState.endTime = null;
+      myState.durationSeconds = 0;
+      myState.tasks.forEach(t => t.done = false);
+      renderAllViews();
+      await syncMyStateToCloud(true);
+      showToast('جاهز لجولة جديدة! عدّل تاسكاتك وادخل الزون 🔄');
+    };
+
+    // =========================================================
+    // 8. تنسيق الوقت والأزمنة
+    // =========================================================
+    function formatStopwatch(totalSeconds) {
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+    }
+
+    function formatDurationArabic(totalSeconds) {
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+      let parts = [];
+      if (hrs > 0) parts.push(`${hrs} ساعة`);
+      if (mins > 0) parts.push(`${mins} دقيقة`);
+      parts.push(`${secs} ثانية`);
+      return parts.join(' و ');
+    }
+
+    // =========================================================
+    // 9. رسم وتحديث جميع الواجهات (Waiting Zone & Focus Zone)
+    // =========================================================
+    function renderAllViews() {
+      if (!document.getElementById('room-lobby').classList.contains('hidden')) {
+        return;
+      }
+
+      const waitingZoneEl = document.getElementById('waiting-zone');
+      const focusZoneEl = document.getElementById('focus-zone');
+      const badgeEl = document.getElementById('zone-status-badge');
+
+      if (myState.status === 'in_zone') {
+        waitingZoneEl.classList.add('hidden');
+        focusZoneEl.classList.remove('hidden');
+        badgeEl.className = 'px-4 py-2 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs sm:text-sm font-bold flex items-center gap-2';
+        badgeEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping"></span><span>الزون المغلقة (جاري الإنجاز 🔒)</span>`;
+        renderMyFocusCard();
+        renderPartnerFocusCard();
+      } else {
+        focusZoneEl.classList.add('hidden');
+        waitingZoneEl.classList.remove('hidden');
+        badgeEl.className = 'px-4 py-2 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-bold flex items-center gap-2';
+        badgeEl.innerHTML = `<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span><span>زون الانتظار والتجهيز</span>`;
+
+        const meStatusEl = document.getElementById('me-waiting-status');
+        if (myState.status === 'finished') {
+          meStatusEl.innerHTML = `<span class="text-emerald-400">✅ أنهيت مهمتك في ${formatDurationArabic(myState.durationSeconds)}</span>`;
+        } else {
+          meStatusEl.innerHTML = `<span class="text-slate-400">⏳ بتكتب تاسكاتك...</span>`;
+        }
+
+        renderPartnerWaitingCard();
+        renderVictoryLounge();
+      }
+    }
+
+    // رسم بطاقة الشريك في زون الانتظار
+    function renderPartnerWaitingCard() {
+      const container = document.getElementById('partner-waiting-card');
+
+      if (!partnerState) {
+        container.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 text-xs font-extrabold">🤝 شريكك</span>
+            <span class="text-xs font-bold text-amber-300">${isSoloMode ? 'وضع فردي' : '⏳ في انتظار الانضمام...'}</span>
+          </div>
+          <div class="flex-1 flex flex-col items-center justify-center text-center py-10 space-y-4">
+            <div class="w-20 h-20 rounded-3xl bg-slate-800/80 border border-dashed border-pink-400/50 flex items-center justify-center text-3xl animate-pulse">
+              ☁️
+            </div>
+            <div class="space-y-1.5 max-w-sm">
+              <h3 class="text-lg font-black text-white">${isSoloMode ? 'أنت تعمل الآن في الوضع الفردي' : 'في انتظار دخول شريكك للغرفة'}</h3>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                ${isSoloMode
+                  ? 'يمكنك العودة لتغيير الغرفة في أي وقت إذا أردت مشاركة الكود مع شريكك.'
+                  : `ابعت كود الغرفة <b class="text-indigo-300 font-mono">${currentRoomCode}</b> لشريكك؛ بمجرد ما يدخل الكود من أي شبكة هيظهر هنا لحظياً!`}
+              </p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const p = partnerState;
+      const doneCount = p.tasks ? p.tasks.filter(t => t.done).length : 0;
+      let statusBadge = `<span class="text-xs font-bold text-amber-300">✍️ يجهز تاسكاته...</span>`;
+      if (p.status === 'in_zone') {
+        statusBadge = `<span class="text-xs font-bold text-rose-400 animate-pulse">🔒 داخل الزون المغلقة الآن (${doneCount}/5)</span>`;
+      } else if (p.status === 'finished') {
+        statusBadge = `<span class="text-xs font-bold text-emerald-400">✅ أنهى الـ 5 تاسكات في ${formatDurationArabic(p.durationSeconds)}</span>`;
+      }
+
+      const validTasks = (p.tasks || []).filter(t => t.text && t.text.trim() !== '');
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full bg-pink-500/20 text-pink-300 text-xs font-extrabold">🤝 شريكك المباشر</span>
+            ${statusBadge}
+          </div>
+
+          <div class="flex items-center gap-4 bg-slate-900/60 p-4 rounded-2xl border border-slate-700/50">
+            <div class="relative shrink-0">
+              <img src="${p.avatar}" alt="${escapeHTML(p.name)}" class="w-20 h-20 rounded-2xl object-cover border-2 border-pink-400 shadow-lg bg-slate-800" />
+              <div class="absolute -bottom-2 -left-2 w-9 h-9 rounded-xl bg-slate-900 border border-pink-400/60 flex items-center justify-center text-lg shadow-md ${p.icon ? p.icon.anim : 'anim-bounce'}">
+                ${p.icon ? p.icon.emoji : '📖'}
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-xl font-black text-white">${escapeHTML(p.name)}</h3>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400" title="متصل سحابياً"></span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">
+                ${p.status === 'in_zone'
+                  ? 'شريكك جوه الزون المغلقة دلوقتي وبيخلص تاسكاته!'
+                  : p.status === 'finished'
+                    ? 'شريكك خلّص وخرج لزون الانتظار قبلك!'
+                    : 'شريكك بيكتب الـ 5 تاسكات بتوعه حالياً...'}
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-pink-300">📋 تاسكات ${escapeHTML(p.name)} الحالية:</span>
+              <span class="text-xs font-bold text-slate-400">${doneCount} / 5 مكتملة</span>
+            </div>
+            ${validTasks.length === 0
+              ? `<div class="p-4 rounded-2xl bg-slate-900/50 border border-slate-800 text-xs text-slate-400 text-center">لسه بيكتب تاسكاته...</div>`
+              : `<div class="space-y-2">
+                  ${p.tasks.map((t, idx) => `
+                    <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center gap-2.5 text-xs">
+                      <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${t.done ? 'bg-emerald-500 text-white' : 'bg-slate-800 text-slate-400 border border-slate-600'}">
+                        ${t.done ? '✔' : idx + 1}
+                      </span>
+                      <span class="${t.done ? 'line-through text-slate-500' : 'text-slate-200 font-semibold'}">
+                        ${t.text ? escapeHTML(t.text) : '<span class="italic text-slate-600">جاري الكتابة...</span>'}
+                      </span>
+                    </div>
+                  `).join('')}
+                </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    // رسم لوحة الأبطال لمن خرج من الزون المغلقة بعد إنهاء الـ 5 تاسكات
+    function renderVictoryLounge() {
+      const lounge = document.getElementById('victory-lounge');
+      const container = document.getElementById('victory-cards-container');
+      const countBadge = document.getElementById('victory-count-badge');
+
+      if (!victoryHistory || victoryHistory.length === 0) {
+        lounge.classList.add('hidden');
+        return;
+      }
+
+      lounge.classList.remove('hidden');
+      if (countBadge) {
+        countBadge.textContent = victoryHistory.length;
+      }
+
+      container.innerHTML = victoryHistory.map(w => `
+        <div class="glass-card rounded-3xl p-5 border border-emerald-400/40 bg-gradient-to-br from-emerald-950/40 via-slate-900/80 to-slate-900/90 relative group transition hover:border-emerald-400/70">
+          <button type="button"
+            onclick="deleteVictoryResult('${w.id}')"
+            title="حذف هذه النتيجة"
+            class="absolute top-3.5 left-3.5 w-8 h-8 rounded-xl bg-slate-800/90 hover:bg-rose-500/25 border border-slate-700 hover:border-rose-400/50 text-slate-400 hover:text-rose-300 flex items-center justify-center text-xs transition cursor-pointer shadow">
+            🗑️
+          </button>
+
+          <div class="flex items-center justify-between gap-4 pl-9">
+            <div class="flex items-center gap-3.5">
+              <div class="relative shrink-0">
+                <img src="${w.avatar}" class="w-16 h-16 rounded-2xl object-cover border-2 border-emerald-400 shadow-lg" />
+                <span class="absolute -bottom-1.5 -left-1.5 w-8 h-8 rounded-xl bg-slate-900 border border-emerald-400 flex items-center justify-center text-base ${w.icon ? w.icon.anim : 'anim-bounce'}">
+                  ${w.icon ? w.icon.emoji : '✨'}
+                </span>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="text-lg font-black text-white">${escapeHTML(w.ownerName)}</h4>
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">خرج من الزون ✅</span>
+                </div>
+                <p class="text-xs sm:text-sm text-amber-300 font-extrabold mt-1">
+                  ⏱️ أنجز الـ 5 تاسكات في: <span class="underline decoration-amber-400/60">${formatDurationArabic(w.durationSeconds)}</span>
+                </p>
+              </div>
+            </div>
+            <div class="text-2xl sm:text-3xl shrink-0">🏅</div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-slate-700/60 space-y-1.5">
+            ${(w.tasks || []).map(t => `
+              <div class="flex items-center gap-2 text-xs text-slate-300">
+                <span class="text-emerald-400 font-bold">✔</span>
+                <span class="line-through opacity-80">${escapeHTML(t.text)}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // رسم قائمة الـ 5 تاسكات الخاصة بك داخل الزون المغلقة
+    function renderMyFocusCard() {
+      const container = document.getElementById('my-focus-card-container');
+      const doneCount = myState.tasks.filter(t => t.done).length;
+      const progressPercent = (doneCount / 5) * 100;
+      const elapsed = myState.startTime ? Math.max(0, Math.floor((Date.now() - myState.startTime) / 1000)) : 0;
+
+      container.innerHTML = `
+        <div class="glass-card rounded-3xl p-6 border-t-4 border-t-indigo-500 space-y-5 relative overflow-hidden">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3.5">
+              <div class="relative">
+                <img src="${myState.avatar}" class="w-16 h-16 rounded-2xl object-cover border-2 border-indigo-400 shadow-lg" />
+                <div class="absolute -bottom-2 -left-2 w-9 h-9 rounded-xl bg-slate-900 border border-indigo-400 flex items-center justify-center text-lg shadow ${myState.icon.anim}">
+                  ${myState.icon.emoji}
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-lg sm:text-xl font-black text-white">${escapeHTML(myState.name)}</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-[10px] font-bold">أنت</span>
+                </div>
+                <span class="text-xs text-slate-400 font-semibold">أنجزت <b class="text-emerald-400">${doneCount}</b> من 5 تاسكات</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-700/80 px-4 py-2.5 rounded-2xl text-center shadow-inner">
+              <div class="text-[10px] text-slate-400 font-bold">مدة التركيز الحالية</div>
+              <div id="my-live-stopwatch" class="text-lg sm:text-xl font-black font-mono text-amber-300 tracking-wider">
+                ${formatStopwatch(elapsed)}
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full h-3 bg-slate-900/90 rounded-full overflow-hidden p-0.5 border border-slate-700/60">
+            <div class="h-full rounded-full bg-gradient-to-l from-indigo-500 to-emerald-400 transition-all duration-500" style="width: ${progressPercent}%"></div>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            ${myState.tasks.map((task, idx) => `
+              <div onclick="toggleMyTaskCircle(${idx})"
+                class="task-row ${task.done ? 'done bg-emerald-500/10 border-emerald-500/30' : 'bg-slate-900/65 hover:bg-slate-800/80 border-slate-700/60'} p-3.5 rounded-2xl border flex items-center gap-3.5 cursor-pointer transition select-none">
+                
+                <div class="task-circle ${task.done ? 'completed' : ''}">
+                  ${task.done ? '<svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                </div>
+
+                <div class="flex-1">
+                  <span class="text-[11px] font-bold ${task.done ? 'text-emerald-400' : 'text-slate-500'} block">
+                    ${idx === 4 ? '⭐ التاسك الخامسة (بوابة الخروج)' : `تاسك #${idx + 1}`}
+                  </span>
+                  <p class="task-label text-sm sm:text-base font-bold text-slate-100 leading-snug">
+                    ${escapeHTML(task.text)}
+                  </p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // رسم بطاقة شريكك الحيّة بجانبك داخل الزون المغلقة
+    function renderPartnerFocusCard() {
+      const container = document.getElementById('partner-focus-card-container');
+
+      if (!partnerState) {
+        container.innerHTML = `
+          <div class="glass-card rounded-3xl p-6 border-t-4 border-t-pink-500/60 text-center space-y-3">
+            <div class="text-3xl">☁️</div>
+            <h4 class="text-base font-black text-white">${isSoloMode ? 'تركيز فردي هادئ' : 'في انتظار شريكك...'}</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              ${isSoloMode
+                ? 'ركّز على الـ 5 تاسكات بتوعك، وأول ما تضغط على الدائرة الخامسة هتخرج لزون الانتظار فوراً.'
+                : `كود الغرفة <b class="text-indigo-300 font-mono">${currentRoomCode}</b> — بمجرد انضمام شريكك هيظهر تقدمه المباشر هنا!`}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const p = partnerState;
+      const doneCount = p.tasks.filter(t => t.done).length;
+      const progressPercent = (doneCount / 5) * 100;
+
+      let statusText = '✍️ يجهز تاسكاته في زون الانتظار...';
+      let badgeColor = 'bg-amber-500/20 text-amber-300';
+      if (p.status === 'in_zone') {
+        statusText = '🔒 داخل الزون المغلقة معاك';
+        badgeColor = 'bg-rose-500/20 text-rose-300';
+      } else if (p.status === 'finished') {
+        statusText = `🏆 أنهى في ${formatDurationArabic(p.durationSeconds)}`;
+        badgeColor = 'bg-emerald-500/20 text-emerald-300';
+      }
+
+      container.innerHTML = `
+        <div class="glass-card rounded-3xl p-6 border-t-4 border-t-pink-500 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-pink-300">🤝 شريكك في الوقت الفعلي</span>
+            <span class="px-2.5 py-1 rounded-full ${badgeColor} text-[11px] font-bold">${statusText}</span>
+          </div>
+
+          <div class="flex items-center gap-3.5 bg-slate-900/60 p-3.5 rounded-2xl border border-slate-700/50">
+            <div class="relative shrink-0">
+              <img src="${p.avatar}" class="w-16 h-16 rounded-2xl object-cover border-2 border-pink-400 shadow-lg" />
+              <div class="absolute -bottom-2 -left-2 w-8 h-8 rounded-xl bg-slate-900 border border-pink-400 flex items-center justify-center text-base shadow ${p.icon ? p.icon.anim : 'anim-bounce'}">
+                ${p.icon ? p.icon.emoji : '📖'}
+              </div>
+            </div>
+            <div class="flex-1">
+              <h4 class="text-lg font-black text-white">${escapeHTML(p.name)}</h4>
+              <p class="text-xs text-slate-300 font-bold mt-0.5">
+                أنجز <span class="text-pink-400 text-sm font-black">${doneCount} / 5</span> تاسكات
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="w-full h-2.5 bg-slate-900/90 rounded-full overflow-hidden p-0.5 border border-slate-700/60">
+              <div class="h-full rounded-full bg-gradient-to-l from-pink-500 to-amber-400 transition-all duration-500" style="width: ${progressPercent}%"></div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            ${p.tasks.map((t, idx) => `
+              <div class="px-3 py-2 rounded-xl bg-slate-900/55 border border-slate-800/80 flex items-center gap-2.5 text-xs">
+                <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 ${t.done ? 'bg-emerald-500 text-white' : 'bg-slate-800 text-slate-400 border border-slate-600'}">
+                  ${t.done ? '✔' : idx + 1}
+                </span>
+                <span class="truncate ${t.done ? 'line-through text-slate-500' : 'text-slate-300'}">
+                  ${t.text ? escapeHTML(t.text) : 'جاري الكتابة...'}
+                </span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // تحديث عداد الوقت التصاعدي كل ثانية أثناء وجودك في الزون المغلقة
+    setInterval(() => {
+      if (myState.status === 'in_zone' && myState.startTime) {
+        const el = document.getElementById('my-live-stopwatch');
+        if (el) {
+          const elapsed = Math.max(0, Math.floor((Date.now() - myState.startTime) / 1000));
+          el.textContent = formatStopwatch(elapsed);
+        }
+      }
+    }, 1000);
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimeout;
+    function showToast(msg, icon = '✨') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      box.classList.remove('opacity-0', '-translate-y-4');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('opacity-0', '-translate-y-4');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 4000);
+    }
+
+    // =========================================================
+    // 10. مؤثرات صوتية مدمجة (Web Audio API)
+    // =========================================================
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      try {
+        const ctx = getAudioCtx();
+        if (ctx.state === 'suspended') ctx.resume();
+        const now = ctx.currentTime;
+
+        if (type === 'check') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else if (type === 'enter') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(330, now);
+          osc.frequency.exponentialRampToValueAtTime(440, now + 0.2);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.31);
+        } else if (type === 'victory') {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.1);
+            gain.gain.setValueAtTime(0.18, now + i * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.45);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.1);
+            osc.stop(now + i * 0.1 + 0.46);
+          });
+        }
+      } catch (e) {}
+    }
+
+    let rainNode = null;
+    let isRainPlaying = false;
+    window.toggleAmbientNoise = function() {
+      const btnIcon = document.getElementById('ambient-icon');
+      const btnLabel = document.getElementById('ambient-label');
+      try {
+        const ctx = getAudioCtx();
+        if (ctx.state === 'suspended') ctx.resume();
+
+        if (!isRainPlaying) {
+          const bufferSize = 2 * ctx.sampleRate;
+          const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          let lastOut = 0.0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            output[i] = (lastOut + (0.02 * white)) / 1.02;
+            lastOut = output[i];
+            output[i] *= 0.18;
+          }
+          rainNode = ctx.createBufferSource();
+          rainNode.buffer = noiseBuffer;
+          rainNode.loop = true;
+          rainNode.connect(ctx.destination);
+          rainNode.start(0);
+          isRainPlaying = true;
+          btnIcon.textContent = '🌧️';
+          btnLabel.textContent = 'إيقاف صوت المطر';
+        } else {
+          if (rainNode) rainNode.stop();
+          isRainPlaying = false;
+          btnIcon.textContent = '🔇';
+          btnLabel.textContent = 'صوت مطر خفيف';
+        }
+      } catch (e) {}
+    };
+
+    // =========================================================
+    // 11. احتفال الكونفيتي عند إنهاء التاسك الخامسة والخروج من الزون
+    // =========================================================
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#6366f1', '#ec4899', '#10b981', '#f59e0b', '#38bdf8'];
+      const pieces = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3.5 + 2,
+        speedX: Math.random() * 2 - 1,
+        angle: Math.random() * 360,
+        spin: Math.random() * 6 - 3
+      }));
+
+      let frames = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 180) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animateConfetti();
+    }
+
+    // =========================================================
+    // 12. بدء تشغيل التطبيق ومصادقة Firebase واستعادة الجلسة
+    // =========================================================
+    async function bootstrapApp() {
+      const { savedRoom, savedSolo } = loadSessionState();
+      initMySetupUI();
+
+      if (!firebaseConfig) {
+        updateConnectionUI(false, 'وضع محلي (إعدادات السحابة غير متوفرة)');
+        if (savedSolo) startSoloOfflineMode();
+        return;
+      }
+
+      try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // المصادقة أولاً قبل أي عملية قراءة أو كتابة في Firestore
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+          if (!user) return;
+          currentUser = user;
+          isFirebaseReady = true;
+          updateConnectionUI(false, 'السحابة متصلة • اختر أو أنشئ غرفة');
+
+          // استعادة الجلسة تلقائياً إذا حدث Refresh للصفحة
+          if (savedSolo) {
+            startSoloOfflineMode();
+          } else if (savedRoom && savedRoom !== 'SOLO-MODE') {
+            try {
+              const snap = await getDoc(getRoomDocRef(savedRoom));
+              if (snap.exists()) {
+                currentRoomCode = savedRoom;
+                isSoloMode = false;
+                myState._hydratedFromCloud = false;
+                document.getElementById('active-room-code-display').textContent = savedRoom;
+                subscribeToRoomRealtime(savedRoom);
+                enterWaitingRoomScreen();
+                showToast(`تمت استعادة اتصالك بالغرفة ${savedRoom} تلقائياً! ☁️`);
+              } else {
+                sessionStorage.removeItem('focus_zone_active_room');
+              }
+            } catch (e) {
+              console.warn("تعذر استعادة الغرفة السابقة:", e);
+            }
+          }
+        });
+      } catch (err) {
+        console.error("فشل تهيئة Firebase:", err);
+        updateConnectionUI(false, 'تعذر الاتصال بالسحابة');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', bootstrapApp);
+  </script>
+</body>
+</html>
